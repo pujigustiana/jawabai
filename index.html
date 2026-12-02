@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JawabAI — Balas Chat Pembeli 10× Lebih Cepat dengan AI</title>
+<meta name="description" content="JawabAI menulis draf balasan chat pelanggan untuk penjual online di WhatsApp, Shopee, Tokopedia, dan Instagram. AI menulis draf, kamu yang kirim. Gratis 20 draf/hari. Pro $7/bulan.">
+<link rel="canonical" href="https://pujigustiana.github.io/jawabai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JawabAI — Balas Chat Pembeli 10× Lebih Cepat dengan AI">
+<meta property="og:description" content="JawabAI menulis draf balasan chat pelanggan untuk penjual online di WhatsApp, Shopee, Tokopedia, dan Instagram. AI menulis draf, kamu yang kirim. Gratis 20 draf/hari. Pro $7/bulan.">
+<meta property="og:url" content="https://pujigustiana.github.io/jawabai/">
+<meta property="og:locale" content="id_ID">
+<style>
+  :root{
+    --hijau:#0d7a4f; --hijau-tua:#095c3c; --hijau-muda:#e7f5ee;
+    --kuning:#ffc531; --teks:#1c2b24; --abu:#5d6f66; --garis:#dfe9e2;
+    --latar:#f7faf8; --putih:#ffffff; --merah:#b3261e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--teks);background:var(--putih);line-height:1.6}
+  a{color:var(--hijau)}
+  .batas{max-width:1020px;margin:0 auto;padding:0 20px}
+  /* Banner validasi */
+  .banner-validasi{background:#fff4d6;border-bottom:2px solid var(--kuning);padding:10px 0;font-size:14px}
+  .banner-validasi strong{color:#7a5b00}
+  /* Header */
+  header{padding:18px 0;border-bottom:1px solid var(--garis)}
+  header .batas{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .logo{font-size:24px;font-weight:800;color:var(--hijau);text-decoration:none}
+  .logo span{color:var(--teks)}
+  nav a{margin-left:20px;text-decoration:none;color:var(--teks);font-weight:600;font-size:15px}
+  nav a:hover{color:var(--hijau)}
+  .btn{display:inline-block;background:var(--hijau);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:10px;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--hijau-tua)}
+  .btn-garis{background:#fff;color:var(--hijau);border:2px solid var(--hijau)}
+  .btn-garis:hover{background:var(--hijau-muda)}
+  .btn-kecil{padding:9px 18px;font-size:14px}
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--hijau-muda),#fff);padding:64px 0 56px;text-align:center}
+  .hero h1{font-size:40px;line-height:1.2;max-width:760px;margin:0 auto 16px}
+  .hero p.lead{font-size:19px;color:var(--abu);max-width:680px;margin:0 auto 26px}
+  .hero .bukti{margin-top:22px;font-size:14px;color:var(--abu)}
+  .hero .bukti b{color:var(--teks)}
+  .kartu-chat{display:inline-block;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-top:28px;box-shadow:0 6px 24px rgba(0,0,0,.06);max-width:560px;width:100%}
+  .gelembung{background:#eef7f1;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px}
+  .gelembung.pelanggan{background:#f1f1f1}
+  .gelembung .label{font-size:12px;font-weight:700;color:var(--abu);display:block;margin-bottom:2px}
+  .gelembung.ai .label{color:var(--hijau)}
+  /* Bagian */
+  section{padding:56px 0}
+  section.abu{background:var(--latar)}
+  h2{font-size:30px;text-align:center;margin-bottom:12px}
+  .sub{text-align:center;color:var(--abu);max-width:640px;margin:0 auto 36px;font-size:17px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:24px}
+  .kartu h3{font-size:19px;margin-bottom:8px}
+  .kartu p{color:var(--abu);font-size:15px}
+  .kartu .angka{font-size:30px;font-weight:800;color:var(--hijau)}
+  .kutip{font-size:20px;font-weight:700;background:#fff;border-left:5px solid var(--hijau);border-radius:10px;padding:18px 20px}
+  .kutip small{display:block;font-weight:400;color:var(--abu);font-size:14px;margin-top:6px}
+  /* Demo */
+  .demo{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:28px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+  .demo label{display:block;font-weight:700;margin:16px 0 6px;font-size:15px}
+  .demo input[type=text],.demo input[type=email],.demo textarea,.demo select{width:100%;padding:12px;border:1.5px solid var(--garis);border-radius:9px;font-size:15px;font-family:inherit}
+  .demo textarea{min-height:74px;resize:vertical}
+  .demo input:focus,.demo textarea:focus,.demo select:focus{outline:2px solid var(--hijau);border-color:var(--hijau)}
+  .preset{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .preset button{background:var(--hijau-muda);border:1px solid #bfe3cf;color:var(--hijau-tua);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:600}
+  .preset button:hover{background:#d3ecdf}
+  .nada{display:flex;flex-wrap:wrap;gap:8px}
+  .nada label{margin:0;font-weight:600}
+  .nada input{accent-color:var(--hijau)}
+  .hasil{margin-top:22px;background:var(--hijau-muda);border-radius:12px;padding:18px;display:none}
+  .hasil.tampil{display:block}
+  .hasil h4{margin-bottom:8px}
+  .hasil p{white-space:pre-wrap;font-size:16px}
+  .label-demo{display:inline-block;background:#fff4d6;border:1px solid var(--kuning);color:#7a5b00;font-size:13px;font-weight:700;border-radius:6px;padding:4px 10px;margin-bottom:14px}
+  /* Harga */
+  .harga-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:760px;margin:0 auto}
+  .paket{border:2px solid var(--garis);border-radius:16px;padding:28px;background:#fff}
+  .paket.pro{border-color:var(--hijau);box-shadow:0 8px 28px rgba(13,122,79,.14)}
+  .paket h3{font-size:21px}
+  .paket .harga{font-size:38px;font-weight:800;margin:10px 0 4px}
+  .paket .harga small{font-size:15px;color:var(--abu);font-weight:400}
+  .paket ul{list-style:none;margin:18px 0}
+  .paket li{padding:6px 0 6px 26px;position:relative;font-size:15px}
+  .paket li:before{content:"✓";position:absolute;left:0;color:var(--hijau);font-weight:800}
+  .paket li.tidak{color:var(--abu)}
+  .paket li.tidak:before{content:"—";color:var(--abu)}
+  .lencana{display:inline-block;background:var(--hijau);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+  /* Tabel banding */
+  table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--garis);text-align:left}
+  th{background:var(--hijau-muda)}
+  td.harga-kami{font-weight:800;color:var(--hijau)}
+  /* FAQ */
+  details{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer;font-size:16px}
+  details p{color:var(--abu);margin-top:8px;font-size:15px}
+  /* Form daftar tunggu */
+  .form-daftar{background:var(--hijau-tua);color:#fff;border-radius:18px;padding:36px 30px}
+  .form-daftar h2{color:#fff}
+  .form-daftar .sub{color:#cfe8da}
+  .form-daftar label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+  .form-daftar input[type=text],.form-daftar input[type=email],.form-daftar select{width:100%;padding:12px;border-radius:9px;border:0;font-size:15px;font-family:inherit}
+  .cek{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+  .cek label{margin:0;font-weight:500;display:flex;align-items:center;gap:6px}
+  .cek input{accent-color:var(--kuning);width:17px;height:17px}
+  .form-daftar .btn{background:var(--kuning);color:#3d2f00;width:100%;margin-top:22px;font-size:17px}
+  .form-daftar .btn:hover{background:#ffd75e}
+  .catatan-form{font-size:13px;color:#cfe8da;margin-top:14px}
+  .sukses{display:none;background:#e7f5ee;color:var(--hijau-tua);border-radius:12px;padding:20px;margin-top:20px;font-weight:600}
+  .sukses.tampil{display:block}
+  .galat{color:#ffd2cf;font-size:14px;margin-top:6px;display:none}
+  .galat.tampil{display:block}
+  /* Footer */
+  footer{background:#122019;color:#b9cdc2;padding:40px 0;font-size:14px}
+  footer a{color:#8fd6b2}
+  footer h4{color:#fff;margin-bottom:8px}
+  footer p{margin-bottom:10px}
+  @media(max-width:640px){.hero h1{font-size:30px}h2{font-size:25px}section{padding:40px 0}.demo{padding:20px}}
+</style>
+</head>
+<body>
+
+<div class="banner-validasi">
+  <div class="batas"><strong>Halaman validasi — produk belum diluncurkan.</strong> JawabAI masih tahap uji minat. Pendaftaran daftar tunggu di bawah ini dikirim ke email kami melalui FormSubmit (layanan formulir gratis, tanpa akun). Bila pengiriman gagal, data tersimpan di browser Anda sebagai cadangan.</div>
+</div>
+
+<header>
+  <div class="batas">
+    <a class="logo" href="#">Jawab<span>AI</span></a>
+    <nav>
+      <a href="#demo">Coba Demo</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+      <a href="#daftar" class="btn btn-kecil">Gabung Daftar Tunggu</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="batas">
+    <h1>Balas chat pembeli 10× lebih cepat — tanpa menambah admin.</h1>
+    <p class="lead">JawabAI menulis draf balasan untuk chat pelanggan di WhatsApp, Shopee, Tokopedia, dan Instagram — memakai katalog produk dan gaya bahasa tokomu sendiri. <strong>AI menulis draf, kamu yang kirim.</strong></p>
+    <a href="#demo" class="btn">Coba Demo Gratis</a>
+    <a href="#daftar" class="btn btn-garis">Gabung Daftar Tunggu</a>
+    <p class="bukti"><b>200 juta+</b> bisnis memakai WhatsApp Business setiap bulan (Meta, 2023) · <b>64,2 juta</b> UMKM di Indonesia (Kemenkop UKM, 2024) · <b>175 juta</b> orang mengirim pesan ke bisnis setiap hari (Meta, 2025)</p>
+    <div class="kartu-chat">
+      <div class="gelembung pelanggan"><span class="label">Pelanggan · WhatsApp · 14:32</span>Kak, keripik pisang 250 gram masih ready? Harganya berapa?</div>
+      <div class="gelembung ai"><span class="label">Draf JawabAI · nada Ramah</span>Halo Kak! Masih ready ya, keripik pisang 250 gram harganya Rp25.000. Mau pesan berapa bungkus? Nanti kami kirim format ordernya. 😊</div>
+      <div style="font-size:13px;color:var(--abu)">Kamu meninjau, menyunting bila perlu, lalu menyalin dan mengirim. AI tidak pernah mengirim sendiri.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="batas">
+    <h2>Pertanyaan yang sama, masuk setiap hari</h2>
+    <p class="sub">Kalau kamu penjual online, tiga chat ini pasti sudah hafal di luar kepala — dan tetap harus diketik ulang setiap kali.</p>
+    <div class="grid3">
+      <div class="kutip">“Kak stok ada?”<small>Pertanyaan paling menentukan: pembeli yang tanya stok biasanya sudah mantap mau beli — tinggal menunggu konfirmasi.</small></div>
+      <div class="kutip">“Bisa kurang gak kak?”<small>Negosiasi yang sensitif. Jawabannya butuh aturan tokomu sendiri, bukan jawaban generik.</small></div>
+      <div class="kutip">“Ongkir ke [kota] berapa?”<small>Datang tiap hari, dari orang berbeda, dengan kalimat yang hampir mirip.</small></div>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--abu)">Semakin lama dibalas, semakin besar peluang pembeli pindah ke toko lain. Template statis sudah banyak yang gratis — tapi template tidak membaca pesan yang masuk. <strong style="color:var(--teks)">JawabAI membaca pesannya, lalu menulis draf yang nyambung.</strong></p>
+  </div>
+</section>
+
+<section class="abu" id="demo">
+  <div class="batas">
+    <h2>Coba demonya — gratis, tanpa daftar</h2>
+    <p class="sub">Tempel pesan pelanggan, pilih nada, dan lihat draf balasannya. Tanpa instalasi, tanpa sambung nomor WhatsApp.</p>
+    <div class="demo">
+      <span class="label-demo">DEMO SIMULASI — draf di bawah dibuat dari template di browser ini, bukan AI live. Versi AI penuh (memakai katalog produkmu) hadir saat peluncuran.</span>
+      <label>Pesan pelanggan yang masuk</label>
+      <textarea id="pesanMasuk" placeholder="Contoh: Kak, ongkir ke Bandung berapa?">Kak, keripik pisang 250 gram masih ready? Harganya berapa?</textarea>
+      <div class="preset">
+        <button type="button" data-pesan="Kak, keripik pisang 250 gram masih ready? Harganya berapa?">Tanya stok + harga</button>
+        <button type="button" data-pesan="Kak, ongkir ke Bandung berapa?">Tanya ongkir</button>
+        <button type="button" data-pesan="Kalau beli 3 bisa kurang gak kak?">Nego harga</button>
+        <button type="button" data-pesan="Kak, jam berapa toko buka?">Jam buka</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div>
+          <label>Nama toko</label>
+          <input type="text" id="namaToko" value="Keripik Pisang Bu Sari" maxlength="60">
+        </div>
+        <div>
+          <label>Produk + harga (contoh)</label>
+          <input type="text" id="produkHarga" value="Keripik pisang 250 gram — Rp25.000" maxlength="120">
+        </div>
+      </div>
+      <label>Nada balasan</label>
+      <div class="nada">
+        <label><input type="radio" name="nada" value="ramah" checked> Ramah</label>
+        <label><input type="radio" name="nada" value="singkat"> Singkat</label>
+        <label><input type="radio" name="nada" value="formal"> Formal</label>
+        <label><input type="radio" name="nada" value="persuasif"> Persuasif</label>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" type="button" id="btnDraf">Buat Draf Balasan</button>
+        <button class="btn btn-garis" type="button" id="btnSalin" disabled>Salin Draf</button>
+      </div>
+      <div class="hasil" id="hasilDraf">
+        <h4>Draf balasan:</h4>
+        <p id="teksDraf"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fitur">
+  <div class="batas">
+    <h2>Yang membuat JawabAI berbeda</h2>
+    <p class="sub">Bukan chatbot. Bukan auto-reply. Bukan inbox tim yang mahal. Satu alat kecil untuk satu pekerjaan: menulis draf balasan yang nyambung.</p>
+    <div class="grid3">
+      <div class="kartu"><div class="angka">01</div><h3>Katalog produkmu, diingat AI</h3><p>Isi daftar produk, harga, dan varian sekali. Draf balasan memakai data tokomu sendiri — bukan jawaban generik.</p></div>
+      <div class="kartu"><div class="angka">02</div><h3>Empat nada, satu gaya toko</h3><p>Ramah, Formal, Singkat, atau Persuasif. Draf terdengar seperti kamu — bukan seperti template.</p></div>
+      <div class="kartu"><div class="angka">03</div><h3>Bahasa Indonesia dulu</h3><p>Dibangun untuk cara penjual Indonesia ngobrol: "Kak", santai sopan, tanpa kaku. Inggris, Spanyol, dan Portugis menyusul.</p></div>
+      <div class="kartu"><div class="angka">04</div><h3>Tanpa sambung API apa pun</h3><p>Tidak perlu verifikasi bisnis Meta, tidak ada biaya per pesan, tidak ada risiko nomor diblokir. Tempel — draf — salin — kirim.</p></div>
+      <div class="kartu"><div class="angka">05</div><h3>Pengaman anti-ngarang</h3><p>Untuk pertanyaan stok, draf memakai penanda [CEK STOK] sampai kamu memastikan sendiri. AI tidak pernah menjanjikan stok yang belum kamu cek.</p></div>
+      <div class="kartu"><div class="angka">06</div><h3>Template tersimpan</h3><p>Balasan yang sering dipakai bisa disimpan dan dipanggil sekali ketuk — salam, info ongkir, format order, minta ulasan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="abu">
+  <div class="batas">
+    <h2>Cara kerja — tiga langkah, kurang dari 30 detik</h2>
+    <div class="grid3" style="margin-top:10px">
+      <div class="kartu"><div class="angka">1</div><h3>Tempel pesan pelanggan</h3><p>Salin chat yang masuk dari WhatsApp, Shopee, Tokopedia, atau Instagram DM, lalu tempel di JawabAI.</p></div>
+      <div class="kartu"><div class="angka">2</div><h3>AI menulis draf</h3><p>Dari isi pesan + katalog produkmu + nada yang kamu pilih. Satu draf utama dan dua variasi singkat.</p></div>
+      <div class="kartu"><div class="angka">3</div><h3>Salin dan kirim</h3><p>Tinjau, sunting bila perlu, salin ke aplikasi chat, kirim. Kamu yang menekan kirim — selalu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="batas">
+    <h2>Harga yang masuk akal untuk toko kecil</h2>
+    <p class="sub">Tanpa biaya pendaftaran. Tanpa biaya per pesan. Berhenti kapan saja — paket kembali ke Gratis di akhir periode.</p>
+    <div class="harga-wrap">
+      <div class="paket">
+        <h3>Gratis</h3>
+        <div class="harga">$0<small> / selamanya</small></div>
+        <p style="color:var(--abu);font-size:15px">Untuk mencoba — dan untuk toko yang chat-nya masih sedikit.</p>
+        <ul>
+          <li>20 draf AI per hari</li>
+          <li>1 toko · 20 produk di katalog</li>
+          <li>10 template tersimpan</li>
+          <li>Nada Ramah &amp; Singkat</li>
+          <li>Bahasa Indonesia &amp; Inggris</li>
+          <li>Riwayat draf 7 hari</li>
+          <li class="tidak">Nada Formal &amp; Persuasif</li>
+          <li class="tidak">Bahasa Spanyol &amp; Portugis</li>
+        </ul>
+        <a href="#daftar" class="btn btn-garis" style="width:100%;text-align:center">Mulai Gratis</a>
+      </div>
+      <div class="paket pro">
+        <h3>Pro <span class="lencana">PALING LARIS</span></h3>
+        <div class="harga">$7<small> / bulan</small></div>
+        <p style="color:var(--abu);font-size:15px">Untuk toko yang chat-nya datang puluhan kali sehari. Ditagih via Paddle; harga Rupiah mengikuti kurs saat checkout.</p>
+        <ul>
+          <li>Draf AI tanpa batas harian wajar (fair-use 200/hari)</li>
+          <li>Toko tanpa batas · produk tanpa batas</li>
+          <li>Template tersimpan tanpa batas</li>
+          <li>Semua nada: Ramah, Formal, Singkat, Persuasif</li>
+          <li>Semua bahasa: Indonesia, Inggris, Spanyol, Portugis</li>
+          <li>Riwayat draf 90 hari</li>
+          <li>Dukungan email prioritas</li>
+        </ul>
+        <a href="#daftar" class="btn" style="width:100%;text-align:center">Gabung Daftar Tunggu</a>
+      </div>
+    </div>
+    <h3 style="text-align:center;margin:48px 0 18px">Kenapa $7? Bandingkan sendiri.</h3>
+    <table>
+      <tr><th>Alat</th><th>Jenis</th><th>Harga mulai</th></tr>
+      <tr><td><strong>JawabAI Pro</strong></td><td>Draf balasan (kamu yang kirim)</td><td class="harga-kami">$7/bln</td></tr>
+      <tr><td>WATI</td><td>Inbox tim WhatsApp + chatbot (API)</td><td>$59/bln</td></tr>
+      <tr><td>Respond.io</td><td>Inbox omnichannel + AI agent (API)</td><td>$79/bln</td></tr>
+      <tr><td>Answer AI (Shopify)</td><td>Chatbot toko Shopify</td><td>$49/bln</td></tr>
+      <tr><td>BalasCepat AI (Indonesia)</td><td>CS AI WhatsApp 24 jam</td><td>Rp649.000/bln</td></tr>
+      <tr><td>Everpro Smart Reply (Indonesia)</td><td>AI balas chat WhatsApp + order</td><td>Rp594.100/bln</td></tr>
+    </table>
+    <p style="text-align:center;color:var(--abu);font-size:13px;margin-top:12px">Harga kompetitor dicek dari halaman harga publik masing-masing pada 2 Desember 2026 dan dapat berubah. JawabAI lebih murah karena tidak menjual inbox tim dan tidak memakai WhatsApp API — hanya draf.</p>
+  </div>
+</section>
+
+<section class="abu" id="faq">
+  <div class="batas" style="max-width:760px">
+    <h2>Pertanyaan yang sering ditanyakan</h2>
+    <details>
+      <summary>Apakah JawabAI membalas pelanggan secara otomatis?</summary>
+      <p>Tidak. JawabAI hanya menulis draf. Kamu meninjau, menyunting bila perlu, lalu kamu yang menyalin dan mengirim. Tidak ada pesan yang terkirim tanpa kamu.</p>
+    </details>
+    <details>
+      <summary>Apakah saya harus menyambungkan nomor WhatsApp atau akun Shopee saya?</summary>
+      <p>Tidak. Tidak ada koneksi API, tidak ada verifikasi bisnis, tidak ada biaya per pesan dari Meta. Cara kerjanya salin-tempel.</p>
+    </details>
+    <details>
+      <summary>Apakah AI bisa mengarang harga atau stok toko saya?</summary>
+      <p>Draf dibuat dari katalog yang kamu isi sendiri. Untuk pertanyaan stok, draf memakai penanda [CEK STOK] sampai kamu memastikan ketersediaan yang sebenarnya — AI tidak boleh menjanjikan stok yang belum dicek.</p>
+    </details>
+    <details>
+      <summary>Bahasa apa saja yang didukung?</summary>
+      <p>Indonesia dan Inggris sejak peluncuran; Spanyol dan Portugis di paket Pro. Bahasa Indonesia adalah bahasa pertama produk ini — bukan terjemahan.</p>
+    </details>
+    <details>
+      <summary>Bagaimana cara membayar Pro?</summary>
+      <p>Melalui Paddle (merchant of record) saat peluncuran — Paddle menerima penjual dari Indonesia dan mengurus pajak penjualan. Detail metode bayar diumumkan saat peluncuran.</p>
+    </details>
+    <details>
+      <summary>Kapan JawabAI diluncurkan?</summary>
+      <p>Setelah daftar tunggu mencapai 100 pendaftar. Bila minat tidak terbukti, produk tidak dibangun — dan pendaftar akan diberi tahu dengan jujur. Tidak ada janji tanggal pasti sebelum validasi selesai.</p>
+    </details>
+    <details>
+      <summary>Apakah data chat pelanggan saya dijual atau dipakai untuk training?</summary>
+      <p>Tidak. Pesan yang ditempel hanya dipakai untuk membuat drafmu, disimpan sebagai riwayat drafmu (7 hari di Gratis, 90 hari di Pro), lalu dihapus otomatis. Tidak dibagikan, tidak dipakai untuk training model.</p>
+    </details>
+  </div>
+</section>
+
+<section id="daftar">
+  <div class="batas" style="max-width:760px">
+    <div class="form-daftar">
+      <h2>Gabung daftar tunggu</h2>
+      <p class="sub">Jadilah yang pertama mencoba saat JawabAI diluncurkan. Pendaftar awal mendapat harga Pro $7/bln dikunci selama 12 bulan pertama — tanpa kenaikan.</p>
+      <form id="formWaitlist" action="https://formsubmit.co/pujigustiana00@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="JawabAI — Pendaftar Daftar Tunggu">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://pujigustiana.github.io/jawabai/?terdaftar=1">
+        <label for="wlNama">Nama</label>
+        <input type="text" id="wlNama" name="nama" placeholder="Nama kamu" autocomplete="name" maxlength="80">
+        <label for="wlEmail">Email</label>
+        <input type="email" id="wlEmail" name="email" placeholder="nama@email.com" autocomplete="email" maxlength="120">
+        <div class="galat" id="galatEmail">Masukkan alamat email yang valid.</div>
+        <label>Kanal jualanmu (boleh pilih lebih dari satu)</label>
+        <div class="cek">
+          <label><input type="checkbox" name="kanal" value="WhatsApp"> WhatsApp</label>
+          <label><input type="checkbox" name="kanal" value="Shopee"> Shopee</label>
+          <label><input type="checkbox" name="kanal" value="Tokopedia"> Tokopedia</label>
+          <label><input type="checkbox" name="kanal" value="Instagram"> Instagram DM</label>
+          <label><input type="checkbox" name="kanal" value="Lainnya"> Lainnya</label>
+        </div>
+        <label for="wlChat">Berapa chat pelanggan yang masuk per hari?</label>
+        <select id="wlChat" name="chat_per_hari">
+          <option value="1-10">1–10 chat/hari</option>
+          <option value="11-30">11–30 chat/hari</option>
+          <option value="31-100" selected>31–100 chat/hari</option>
+          <option value="100+">Lebih dari 100 chat/hari</option>
+        </select>
+        <label for="wlBahasa">Bahasa utama balasan</label>
+        <select id="wlBahasa" name="bahasa">
+          <option value="id" selected>Bahasa Indonesia</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+        </select>
+        <button class="btn" type="submit">Saya Mau Coba JawabAI</button>
+      </form>
+      <div class="sukses" id="pesanSukses"></div>
+      <p class="catatan-form"><strong>Penting — cara kerja formulir ini:</strong> data yang kamu isi dikirim ke email kami melalui FormSubmit (layanan formulir gratis, tanpa akun). Setiap pendaftar kami terima sebagai email di pujigustiana00@gmail.com. Bila pengiriman gagal (mis. koneksi terputus), data tersimpan di browser ini (localStorage) sebagai cadangan — silakan coba kirim ulang nanti. Dengan mengisi formulir ini kamu menyetujui dihubungi soal peluncuran JawabAI — dan hanya soal itu.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="batas">
+    <h4>JawabAI — halaman validasi</h4>
+    <p>Produk belum diluncurkan. Tidak ada pendapatan, tidak ada pelanggan, tidak ada klaim apa pun selain yang tertulis di halaman ini. Semua angka pasar dan harga kompetitor bersumber dari halaman publik yang dicek 2 Desember 2026 (lihat di bawah) dan dapat berubah.</p>
+    <p><strong>Sumber data:</strong><br>
+    WhatsApp — <a href="https://chatfuel.com/blog/whatsapp-business-statistics">chatfuel.com/blog/whatsapp-business-statistics</a><br>
+    UMKM Indonesia — <a href="https://kppu.go.id/berita/ketua-kppu-sampaikan-empat-strategi-kepada-menkop-ukm-untuk-efektivitas-pengawasan-kemitraan-umkm-indonesia">kppu.go.id</a> · <a href="https://upgraded.id/jumlah-umkm-di-indonesia/">upgraded.id/jumlah-umkm-di-indonesia</a><br>
+    Rasa sakit penjual — <a href="https://blog.solvinc.io/posts/tanya-stok-nego-ongkir-template-wa/">blog.solvinc.io</a> · <a href="https://pastekit.ihwan.id/id/articles/message-templates-online-sellers/">pastekit.ihwan.id</a><br>
+    Harga kompetitor — <a href="https://www.stork.ai/en/wati-io">WATI</a> · <a href="https://setsmart.io/blog/respond-io-pricing">Respond.io</a> · <a href="https://apps.shopify.com/answer-ai">Answer AI</a> · <a href="https://balascepat.com/">BalasCepat AI</a> · <a href="https://everpro.id/service/chat/smart-reply/">Everpro Smart Reply</a></p>
+    <p>© 2026 JawabAI (nama kerja — cek merek &amp; domain saat peluncuran). Halaman validasi live di GitHub Pages sejak 2 Desember 2026.</p>
+  </div>
+</footer>
+
+<script>
+// ---------- Demo simulasi (rule-based, di browser — BUKAN AI live) ----------
+(function(){
+  var preset = document.querySelectorAll('.preset button');
+  preset.forEach(function(b){
+    b.addEventListener('click', function(){
+      document.getElementById('pesanMasuk').value = b.getAttribute('data-pesan');
+    });
+  });
+
+  function nadaDipilih(){
+    var r = document.querySelector('input[name="nada"]:checked');
+    return r ? r.value : 'ramah';
+  }
+
+  function buatDraf(){
+    var pesan = (document.getElementById('pesanMasuk').value || '').trim();
+    var toko = (document.getElementById('namaToko').value || 'toko kami').trim() || 'toko kami';
+    var produk = (document.getElementById('produkHarga').value || '').trim();
+    var nada = nadaDipilih();
+    var p = pesan.toLowerCase();
+
+    var sapaan = {ramah:'Halo Kak! ', singkat:'Halo Kak, ', formal:'Selamat siang, Kak. ', persuasif:'Halo Kak! Kabar baik, '}[nada];
+    var penutup = {
+      ramah:'Mau pesan berapa? Nanti kami kirim format ordernya ya. 😊',
+      singkat:'Mau pesan sekarang?',
+      formal:'Silakan beri tahu kami apabila Kakak ingin melanjutkan pemesanan.',
+      persuasif:'Stoknya cepat habis, Kak — amankan sekarang sebelum kehabisan!'
+    }[nada];
+
+    var isi = '';
+    if (p.indexOf('ongkir') !== -1 || p.indexOf('ongkos') !== -1) {
+      isi = 'untuk ongkir, boleh kirim kota dan kecamatan tujuan ya Kak? Nanti kami hitungkan ongkirnya dan kabari totalnya.';
+    } else if (p.indexOf('kurang') !== -1 || p.indexOf('diskon') !== -1 || p.indexOf('nego') !== -1 || p.indexOf('murah') !== -1) {
+      isi = 'terima kasih sudah berminat, Kak. Untuk harga yang tertera saat ini sudah harga terbaik kami agar kualitasnya tetap terjaga. Sebagai gantinya, kami bisa bantu gratis ongkir untuk pembelian di atas 3 pcs — bagaimana Kak?';
+    } else if (p.indexOf('jam') !== -1 || p.indexOf('buka') !== -1 || p.indexOf('tutup') !== -1) {
+      isi = 'kami buka setiap hari pukul 09.00–21.00 WIB ya Kak. Di luar jam itu chat tetap kami baca dan dibalas begitu buka.';
+    } else if (p.indexOf('bayar') !== -1 || p.indexOf('transfer') !== -1 || p.indexOf('cod') !== -1) {
+      isi = 'pembayaran bisa lewat transfer bank, QRIS, atau COD untuk area tertentu ya Kak. Setelah transfer, kirim bukti bayarnya ke chat ini.';
+    } else if (p.indexOf('ready') !== -1 || p.indexOf('stok') !== -1 || p.indexOf('ada') !== -1 || p.indexOf('harga') !== -1) {
+      isi = produk
+        ? 'untuk ' + produk + ', [CEK STOK] dulu ya Kak — sebentar kami pastikan ketersediaannya.'
+        : 'untuk produk yang Kakak tanyakan, [CEK STOK] dulu ya Kak — sebentar kami pastikan ketersediaannya.';
+    } else {
+      isi = 'boleh dibantu infokan nama produk yang Kakak cari, supaya kami bisa bantu cek ketersediaan dan harganya?';
+    }
+
+    var draf = sapaan + 'terima kasih sudah menghubungi ' + toko + '. ' + isi + ' ' + penutup;
+    return draf;
+  }
+
+  var teksDraf = document.getElementById('teksDraf');
+  document.getElementById('btnDraf').addEventListener('click', function(){
+    var draf = buatDraf();
+    teksDraf.textContent = draf;
+    document.getElementById('hasilDraf').classList.add('tampil');
+    document.getElementById('btnSalin').disabled = false;
+  });
+  document.getElementById('btnSalin').addEventListener('click', function(){
+    var t = teksDraf.textContent;
+    function done(){ document.getElementById('btnSalin').textContent = 'Disalin ✓'; setTimeout(function(){ document.getElementById('btnSalin').textContent = 'Salin Draf'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+
+// ---------- Daftar tunggu — kirim ke FormSubmit, localStorage sebagai cadangan ----------
+(function(){
+  var KUNCI = 'jawabai_waitlist_v1';
+  var ENDPOINT_AJAX = 'https://formsubmit.co/ajax/pujigustiana00@gmail.com';
+  var form = document.getElementById('formWaitlist');
+  var sukses = document.getElementById('pesanSukses');
+  var galat = document.getElementById('galatEmail');
+
+  function baca(){
+    try { return JSON.parse(localStorage.getItem(KUNCI) || '[]'); }
+    catch(e){ return []; }
+  }
+  function simpan(list){
+    try { localStorage.setItem(KUNCI, JSON.stringify(list)); return true; }
+    catch(e){ return false; }
+  }
+  function tampilSukses(teks){
+    sukses.textContent = teks;
+    sukses.classList.add('tampil');
+    sukses.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // Alur tanpa-JS: FormSubmit mengarahkan kembali ke ?terdaftar=1 (lihat _next).
+  if (/[?&]terdaftar=1/.test(location.search)) {
+    tampilSukses('Terima kasih! Pendaftaranmu terkirim. Kami hubungi saat JawabAI diluncurkan.');
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nama = document.getElementById('wlNama').value.trim();
+    var email = document.getElementById('wlEmail').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    galat.classList.toggle('tampil', !ok);
+    if (!ok) { document.getElementById('wlEmail').focus(); return; }
+
+    var kanal = [];
+    form.querySelectorAll('.cek input[type=checkbox]:checked').forEach(function(c){ kanal.push(c.value); });
+    var entri = {
+      nama: nama || '(tanpa nama)',
+      email: email,
+      kanal: kanal,
+      chat_per_hari: document.getElementById('wlChat').value,
+      bahasa: document.getElementById('wlBahasa').value,
+      waktu: new Date().toISOString()
+    };
+
+    var data = new FormData(form);
+    fetch(ENDPOINT_AJAX, {method: 'POST', body: data, headers: {'Accept': 'application/json'}})
+      .then(function(res){
+        if (!res.ok) { throw new Error('HTTP ' + res.status); }
+        return res.json().catch(function(){ return {success: 'true'}; });
+      })
+      .then(function(json){
+        if (json && (json.success === 'false' || json.success === false)) { throw new Error(json.message || 'ditolak server'); }
+        tampilSukses('Terima kasih' + (nama ? ', ' + nama : '') + '! Pendaftaranmu terkirim. Kami hubungi ke ' + email + ' saat JawabAI diluncurkan.');
+        form.reset();
+      })
+      .catch(function(){
+        var list = baca();
+        list.push(entri);
+        if (simpan(list)) {
+          tampilSukses('Pendaftaran tidak dapat dikirim sekarang (server formulir tidak merespons) — datamu tersimpan di browser ini sebagai cadangan. Silakan coba kirim ulang beberapa saat lagi.');
+        } else {
+          tampilSukses('Pendaftaran tidak dapat dikirim dan browser ini menolak menyimpan data (localStorage nonaktif). Silakan coba lagi nanti.');
+        }
+      });
+  });
+})();
+</script>
+</body>
+</html>
